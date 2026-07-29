@@ -1,9 +1,15 @@
 <script setup lang="ts">
-// Wrap your pages with this layout. Add nav, footer, etc. here.
+import NavBar               from '@/components/NavBar.vue'
+import StartProjectModal    from '@/components/StartProjectModal.vue'
+import { useSmoothScroll } from '@/composables/useSmoothScroll'
+
+useSmoothScroll()
 </script>
 
 <template>
-  <div class="min-h-screen bg-gray-50 text-gray-900 antialiased">
+  <div class="min-h-screen bg-[#05050a] text-white antialiased">
+    <NavBar />
     <slot />
+    <StartProjectModal />
   </div>
 </template>

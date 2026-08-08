@@ -16,6 +16,8 @@ export interface Project {
   role: string
   /** Ruta a una captura real del producto (public/). Si se omite, se usa el mockup genérico. */
   image?: string
+  /** URL pública del proyecto en vivo. Si se omite, no se muestra el link "Visitar proyecto". */
+  url?: string
 }
 
 export const projects: Project[] = [
@@ -159,5 +161,6 @@ export const projects: Project[] = [
     duration: 'En desarrollo activo',
     role: 'Producto propio — Diseño y desarrollo full stack',
     image: '/projects/fluiser.jpg',
+    url: 'https://fluiser.gelesx.com/',
   },
 ]

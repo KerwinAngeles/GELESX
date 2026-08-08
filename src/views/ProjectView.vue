@@ -295,6 +295,18 @@ onUnmounted(() => {
             class="sticky top-28 rounded-2xl border p-6 flex flex-col gap-6"
             :style="`border-color: ${project.accent}20; background: ${project.accent}06;`"
           >
+            <a
+              v-if="project.url"
+              :href="project.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-transform duration-200 hover:-translate-y-0.5"
+              :style="`background: ${project.accent}; color: #05050a;`"
+            >
+              Visitar proyecto
+              <span class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+            </a>
+            <div v-if="project.url" class="h-px w-full bg-white/6" />
             <div>
               <p class="mb-2 text-xs font-mono uppercase tracking-widest text-gray-600">Role</p>
               <p class="text-sm font-medium text-white">{{ project.role }}</p>

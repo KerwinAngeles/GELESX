@@ -122,8 +122,25 @@ onUnmounted(() => {
       </div>
     </section>
 
+    <!-- Visual — captura real si el proyecto la tiene -->
+    <section v-if="project.image" class="px-8 py-12 md:px-14 lg:px-24">
+      <div
+        class="relative overflow-hidden rounded-2xl border"
+        :style="`border-color: ${project.accent}20;`"
+      >
+        <img :src="project.image" :alt="project.name" class="w-full h-auto" />
+        <div
+          class="absolute top-4 right-4 flex items-center gap-1.5 rounded-full border px-3 py-1.5 backdrop-blur-md"
+          :style="`border-color: ${project.accent}25; background: ${project.accent}0d;`"
+        >
+          <span class="h-1.5 w-1.5 rounded-full animate-pulse" :style="`background: ${project.accent}`" />
+          <span class="text-xs font-medium" :style="`color: ${project.accent}`">Live</span>
+        </div>
+      </div>
+    </section>
+
     <!-- Visual mockup — dos paneles -->
-    <section class="px-8 py-12 md:px-14 lg:px-24">
+    <section v-else class="px-8 py-12 md:px-14 lg:px-24">
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 
         <!-- Panel 1: Dashboard / main view -->

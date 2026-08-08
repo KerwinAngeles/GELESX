@@ -14,6 +14,8 @@ export interface Project {
   stack: string[]
   duration: string
   role: string
+  /** Ruta a una captura real del producto (public/). Si se omite, se usa el mockup genérico. */
+  image?: string
 }
 
 export const projects: Project[] = [
@@ -136,5 +138,26 @@ export const projects: Project[] = [
     stack: ['Vue 3', 'TypeScript', 'Node.js', 'GraphQL', 'PostgreSQL', 'Redis'],
     duration: '12 weeks',
     role: 'Full Product — Design & Engineering',
+  },
+  {
+    id: 'fluiser',
+    num: '07',
+    name: 'Fluiser',
+    tags: ['Productivity', 'PWA'],
+    year: '2025',
+    accent: '#818cf8',
+    gradientFrom: '#1e1b4b',
+    gradientTo: '#0d0d1a',
+    tagline: 'Hábitos, foco y metas en un solo lugar.',
+    description:
+      'Fluiser es nuestro propio producto: una PWA que conecta la construcción de hábitos, sesiones de enfoque tipo pomodoro y el seguimiento de metas en una sola experiencia diaria. En vez de repartir la productividad entre varias apps, cada hábito se vincula a una meta y cada sesión de enfoque alimenta la racha y el mapa de consistencia del usuario.',
+    challenge:
+      'Diseñar un modelo de datos donde hábitos, sesiones de enfoque y metas estuvieran realmente conectados —no como features aisladas— manteniendo la app instalable, rápida offline y simple de usar a diario.',
+    outcome:
+      'Producto propio en uso activo diario, con autenticación y base de datos en Supabase, notificaciones push y una experiencia PWA instalable en cualquier dispositivo.',
+    stack: ['Vue 3', 'TypeScript', 'Tailwind CSS', 'Supabase', 'GSAP', 'Vite PWA'],
+    duration: 'En desarrollo activo',
+    role: 'Producto propio — Diseño y desarrollo full stack',
+    image: '/projects/fluiser.jpg',
   },
 ]

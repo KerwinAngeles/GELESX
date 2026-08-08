@@ -132,8 +132,17 @@ onUnmounted(() => {
             :style="`background: radial-gradient(ellipse, ${activeProject.accent}30 0%, transparent 70%); filter: blur(20px);`"
           />
 
-          <!-- Browser mockup -->
-          <div class="relative w-72 rounded-xl overflow-hidden border border-white/10 bg-black/40">
+          <!-- Captura real, si el proyecto la tiene -->
+          <img
+            v-if="activeProject.image"
+            :src="activeProject.image"
+            :alt="activeProject.name"
+            class="relative w-72 rounded-xl border border-white/10 object-cover object-top shadow-xl"
+            style="aspect-ratio: 16/10;"
+          />
+
+          <!-- Browser mockup genérico -->
+          <div v-else class="relative w-72 rounded-xl overflow-hidden border border-white/10 bg-black/40">
             <div class="flex items-center gap-1.5 px-3 py-2 border-b border-white/10">
               <span class="h-2 w-2 rounded-full bg-red-500/60" />
               <span class="h-2 w-2 rounded-full bg-yellow-500/60" />
